@@ -110,7 +110,7 @@ function App() {
 
   return (
     <div className="container">
-      <h1>LibSQL Todo Example</h1>
+      <h1>Turso Todo Example</h1>
 
       {connectionId ? (
         <div className="todo-app">

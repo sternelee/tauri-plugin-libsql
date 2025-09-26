@@ -17,24 +17,24 @@ mod models;
 pub use error::{Error, Result};
 
 #[cfg(desktop)]
-use desktop::Libsql;
+use desktop::Turso;
 #[cfg(mobile)]
-use mobile::Libsql;
+use mobile::Turso;
 
-/// Extensions to [`tauri::App`], [`tauri::AppHandle`] and [`tauri::Window`] to access the libsql APIs.
-pub trait LibsqlExt<R: Runtime> {
-    fn libsql(&self) -> &Libsql<R>;
+/// Extensions to [`tauri::App`], [`tauri::AppHandle`] and [`tauri::Window`] to access the turso APIs.
+pub trait TursoExt<R: Runtime> {
+    fn turso(&self) -> &Turso<R>;
 }
 
-impl<R: Runtime, T: Manager<R>> crate::LibsqlExt<R> for T {
-    fn libsql(&self) -> &Libsql<R> {
-        self.state::<Libsql<R>>().inner()
+impl<R: Runtime, T: Manager<R>> crate::TursoExt<R> for T {
+    fn turso(&self) -> &Turso<R> {
+        self.state::<Turso<R>>().inner()
     }
 }
 
 /// Initializes the plugin.
 pub fn init<R: Runtime>() -> TauriPlugin<R> {
-    Builder::new("libsql")
+    Builder::new("turso")
         .invoke_handler(tauri::generate_handler![
             commands::ping,
             commands::connect,
@@ -45,10 +45,10 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
         ])
         .setup(|app, api| {
             #[cfg(mobile)]
-            let libsql = mobile::init(app, api)?;
+            let turso = mobile::init(app, api)?;
             #[cfg(desktop)]
-            let libsql = desktop::init(app, api)?;
-            app.manage(libsql);
+            let turso = desktop::init(app, api)?;
+            app.manage(turso);
             Ok(())
         })
         .build()

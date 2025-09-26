@@ -2,31 +2,31 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use tauri::Manager;
-use tauri_plugin_libsql::*;
+use tauri_plugin_turso::*;
 
 // 基本命令 - 简单的字符串返回
 #[tauri::command]
 fn greet(name: &str) -> String {
-    format!("Hello, {}! Welcome to the LibSQL example app!", name)
+    format!("Hello, {}! Welcome to the Turso example app!", name)
 }
 
 // 使用插件 API 的实用指令
 #[tauri::command]
 async fn create_demo_db(app_handle: tauri::AppHandle) -> Result<String, String> {
-    // 连接到 LibSQL 数据库
+    // 连接到 Turso 数据库
     let connection_id = app_handle
-        .libsql()
+        .turso()
         .connect(ConnectOptions {
-            url: "libsql://local".to_string(),
+            url: Some("file:./demo.db".to_string()),
             auth_token: None,
-            local_path: Some("./demo.db".to_string()),
+            local_path: "./demo.db".to_string(),
         })
         .await
         .map_err(|e| e.to_string())?;
 
     // 创建测试表
     app_handle
-        .libsql()
+        .turso()
         .execute(ExecuteOptions {
             connection_id: connection_id.clone(),
             sql: "CREATE TABLE IF NOT EXISTS todos (id INTEGER PRIMARY KEY, title TEXT NOT NULL, completed BOOLEAN NOT NULL DEFAULT 0)".to_string(),
@@ -37,7 +37,7 @@ async fn create_demo_db(app_handle: tauri::AppHandle) -> Result<String, String> 
 
     // 插入示例数据
     app_handle
-        .libsql()
+        .turso()
         .execute(ExecuteOptions {
             connection_id: connection_id.clone(),
             sql: "INSERT INTO todos (title, completed) VALUES (?, ?)".to_string(),
@@ -50,12 +50,12 @@ async fn create_demo_db(app_handle: tauri::AppHandle) -> Result<String, String> 
         .map_err(|e| e.to_string())?;
 
     app_handle
-        .libsql()
+        .turso()
         .execute(ExecuteOptions {
             connection_id: connection_id.clone(),
             sql: "INSERT INTO todos (title, completed) VALUES (?, ?)".to_string(),
             params: Some(vec![
-                Value::Text("Build LibSQL plugin".to_string()),
+                Value::Text("Build Turso plugin".to_string()),
                 Value::Integer(1),
             ]),
         })
@@ -68,7 +68,7 @@ async fn create_demo_db(app_handle: tauri::AppHandle) -> Result<String, String> 
 #[tauri::command]
 async fn get_todos(app_handle: tauri::AppHandle, connection_id: String) -> Result<QueryResult, String> {
     app_handle
-        .libsql()
+        .turso()
         .query(QueryOptions {
             connection_id,
             sql: "SELECT * FROM todos".to_string(),
@@ -83,9 +83,9 @@ async fn add_todo(
     app_handle: tauri::AppHandle,
     connection_id: String,
     title: String,
-) -> Result<ExecuteResult, String> {
+) -> Result<u64, String> {
     app_handle
-        .libsql()
+        .turso()
         .execute(ExecuteOptions {
             connection_id,
             sql: "INSERT INTO todos (title, completed) VALUES (?, 0)".to_string(),
@@ -101,9 +101,9 @@ async fn toggle_todo(
     connection_id: String,
     id: i64,
     completed: bool,
-) -> Result<ExecuteResult, String> {
+) -> Result<u64, String> {
     app_handle
-        .libsql()
+        .turso()
         .execute(ExecuteOptions {
             connection_id,
             sql: "UPDATE todos SET completed = ? WHERE id = ?".to_string(),
@@ -119,7 +119,7 @@ async fn toggle_todo(
 #[tauri::command]
 async fn close_db(app_handle: tauri::AppHandle, connection_id: String) -> Result<(), String> {
     app_handle
-        .libsql()
+        .turso()
         .close(CloseOptions { connection_id })
         .await
         .map_err(|e| e.to_string())
@@ -127,7 +127,7 @@ async fn close_db(app_handle: tauri::AppHandle, connection_id: String) -> Result
 
 fn main() {
     tauri::Builder::default()
-        .plugin(tauri_plugin_libsql::init())
+        .plugin(tauri_plugin_turso::init())
         .invoke_handler(tauri::generate_handler![
             greet,
             create_demo_db,

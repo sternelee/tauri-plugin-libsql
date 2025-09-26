@@ -13,9 +13,9 @@ use crate::models::*;
 pub fn init<R: Runtime, C: DeserializeOwned>(
     app: &AppHandle<R>,
     _api: PluginApi<R, C>,
-) -> crate::Result<Libsql<R>> {
-    Ok(Libsql {
-        app: app.clone(),
+) -> crate::Result<Turso<R>> {
+    Ok(Turso {
+        _app: app.clone(),
         connections: Arc::new(Mutex::new(HashMap::new())),
         databases: Arc::new(Mutex::new(HashMap::new())),
     })
@@ -24,14 +24,14 @@ pub fn init<R: Runtime, C: DeserializeOwned>(
 type ConnectionsMap = HashMap<String, Connection>;
 type DatabasesMap = HashMap<String, Database>;
 
-/// Access to the libsql APIs.
-pub struct Libsql<R: Runtime> {
-    app: AppHandle<R>,
+/// Access to the turso APIs.
+pub struct Turso<R: Runtime> {
+    _app: AppHandle<R>,
     connections: Arc<Mutex<ConnectionsMap>>,
     databases: Arc<Mutex<DatabasesMap>>,
 }
 
-impl<R: Runtime> Libsql<R> {
+impl<R: Runtime> Turso<R> {
     pub fn ping(&self, payload: PingRequest) -> crate::Result<PingResponse> {
         Ok(PingResponse {
             value: payload.value,
@@ -89,7 +89,7 @@ impl<R: Runtime> Libsql<R> {
             .collect();
         let params_vec = params_vec?;
 
-        let result = connection.execute(&options.sql, params_vec).await.unwrap();
+        let result = connection.execute(&options.sql, params_vec).await?;
 
         Ok(result)
     }

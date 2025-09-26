@@ -1,6 +1,6 @@
 <script>
   import Greet from './lib/Greet.svelte'
-  import { ping } from 'tauri-plugin-libsql-api'
+  import { ping } from 'tauri-plugin-turso-api'
 
 	let response = ''
 

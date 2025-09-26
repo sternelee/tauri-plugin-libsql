@@ -19,5 +19,5 @@ tauri-build = { version = "2.2.0", default-features = false }
 
 [dependencies]
 tauri = { version = "2.5.0" }
-tauri-plugin-libsql = { path = "../../../" }
+tauri-plugin-turso = { path = "../../../" }
 

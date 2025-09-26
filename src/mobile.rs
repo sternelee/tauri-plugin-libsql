@@ -13,18 +13,18 @@ tauri::ios_plugin_binding!(init_plugin_libsql);
 pub fn init<R: Runtime, C: DeserializeOwned>(
     _app: &AppHandle<R>,
     api: PluginApi<R, C>,
-) -> crate::Result<Libsql<R>> {
+) -> crate::Result<Turso<R>> {
     #[cfg(target_os = "android")]
-    let handle = api.register_android_plugin("app.tauri", "LibsqlPlugin")?;
+    let handle = api.register_android_plugin("app.tauri", "TursoPlugin")?;
     #[cfg(target_os = "ios")]
     let handle = api.register_ios_plugin(init_plugin_libsql)?;
-    Ok(Libsql(handle))
+    Ok(Turso(handle))
 }
 
-/// Access to the libsql APIs.
-pub struct Libsql<R: Runtime>(PluginHandle<R>);
+/// Access to the turso APIs.
+pub struct Turso<R: Runtime>(PluginHandle<R>);
 
-impl<R: Runtime> Libsql<R> {
+impl<R: Runtime> Turso<R> {
     pub fn ping(&self, payload: PingRequest) -> Result<PingResponse> {
         self.0
             .run_mobile_plugin("ping", payload)

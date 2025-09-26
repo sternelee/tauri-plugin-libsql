@@ -10,8 +10,6 @@ database operations are available from the sql plugin.
 All reading related operations are enabled.
 Also allows to load or close a connection.
 
-
-
 #### This default permission set includes the following:
 
 - `allow-close`
@@ -32,7 +30,7 @@ Also allows to load or close a connection.
 <tr>
 <td>
 
-`libsql:allow-close`
+`turso:allow-close`
 
 </td>
 <td>
@@ -45,7 +43,7 @@ Enables the close command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:deny-close`
+`turso:deny-close`
 
 </td>
 <td>
@@ -58,7 +56,7 @@ Denies the close command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:allow-connect`
+`turso:allow-connect`
 
 </td>
 <td>
@@ -71,7 +69,7 @@ Enables the connect command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:deny-connect`
+`turso:deny-connect`
 
 </td>
 <td>
@@ -84,7 +82,7 @@ Denies the connect command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:allow-execute`
+`turso:allow-execute`
 
 </td>
 <td>
@@ -97,7 +95,7 @@ Enables the execute command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:deny-execute`
+`turso:deny-execute`
 
 </td>
 <td>
@@ -110,7 +108,7 @@ Denies the execute command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:allow-ping`
+`turso:allow-ping`
 
 </td>
 <td>
@@ -123,7 +121,7 @@ Enables the ping command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:deny-ping`
+`turso:deny-ping`
 
 </td>
 <td>
@@ -136,7 +134,7 @@ Denies the ping command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:allow-query`
+`turso:allow-query`
 
 </td>
 <td>
@@ -149,7 +147,7 @@ Enables the query command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:deny-query`
+`turso:deny-query`
 
 </td>
 <td>
@@ -162,7 +160,7 @@ Denies the query command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:allow-sync`
+`turso:allow-sync`
 
 </td>
 <td>
@@ -175,7 +173,7 @@ Enables the sync command without any pre-configured scope.
 <tr>
 <td>
 
-`libsql:deny-sync`
+`turso:deny-sync`
 
 </td>
 <td>
